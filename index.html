@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zahnärztin am Viktualienmarkt — Dr. Birgit Heberle</title>
+  <meta name="description" content="Ihre Zahnärztin im Herzen Münchens. Ganzheitliche Zahnmedizin, CEREC Zahnersatz in einer Sitzung, Implantate und ästhetische Zahnheilkunde.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ====== RESET & BASE ====== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Commissioner', sans-serif;
+      font-weight: 400;
+      color: #1a2a32;
+      background: #FAF8F5;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ====== CUSTOM PROPERTIES ====== */
+    :root {
+      --color-primary: #1B7FA6;
+      --color-primary-dark: #14607d;
+      --color-primary-light: #e6f3f8;
+      --color-accent: #C29045;
+      --color-accent-light: #f5ead8;
+      --color-dark: #1a2a32;
+      --color-text: #3a4a52;
+      --color-text-light: #6b7b82;
+      --color-bg: #FAF8F5;
+      --color-bg-warm: #F2EDE6;
+      --color-white: #fffefa;
+      --font-display: 'DM Serif Display', serif;
+      --font-body: 'Commissioner', sans-serif;
+      --shadow-sm: 0 1px 2px rgba(26,42,50,0.04), 0 2px 8px rgba(26,42,50,0.06);
+      --shadow-md: 0 2px 4px rgba(26,42,50,0.04), 0 4px 16px rgba(26,42,50,0.08), 0 8px 32px rgba(26,42,50,0.04);
+      --shadow-lg: 0 4px 8px rgba(26,42,50,0.04), 0 8px 24px rgba(26,42,50,0.1), 0 16px 48px rgba(26,42,50,0.06);
+      --radius: 6px;
+      --radius-lg: 12px;
+      --max-width: 1200px;
+    }
+
+    /* ====== TYPOGRAPHY ====== */
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.2; color: var(--color-dark); }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+    h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+    p { color: var(--color-text); }
+
+    /* ====== NAVIGATION ====== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.2rem 2rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav.scrolled {
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.8rem 2rem;
+      box-shadow: 0 1px 0 rgba(26,42,50,0.06);
+    }
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--color-white);
+      transition: color 0.4s;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .nav.scrolled .nav-logo { color: var(--color-dark); }
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; color: var(--color-white);
+      font-family: var(--font-display);
+      flex-shrink: 0;
+    }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(255,254,250,0.85);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav.scrolled .nav-links a { color: var(--color-text); }
+    .nav-links a:hover { color: var(--color-accent); }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--color-accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta-btn {
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      background: var(--color-accent);
+      color: var(--color-white) !important;
+      padding: 0.55rem 1.3rem;
+      border-radius: 100px;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.3s;
+    }
+    .nav-cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(194,144,69,0.3);
+    }
+    .nav-cta-btn::after { display: none !important; }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      width: 24px; height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+    .nav.scrolled .nav-toggle span { background: var(--color-dark); }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 2rem 6rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80') center/cover no-repeat;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 96, 125, 0.55) 0%,
+        rgba(26, 42, 50, 0.75) 100%
+      );
+    }
+    /* Noise texture overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 128px 128px;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 680px;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-label-line {
+      width: 28px; height: 1.5px;
+      background: var(--color-accent);
+    }
+    .hero h1 {
+      color: var(--color-white);
+      margin-bottom: 1.5rem;
+      text-wrap: balance;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--color-accent-light);
+    }
+    .hero-text {
+      font-size: 1.05rem;
+      color: rgba(255,254,250,0.8);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--color-accent);
+      color: var(--color-white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(194,144,69,0.35);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--color-white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.9rem 1.5rem;
+      border: 1.5px solid rgba(255,254,250,0.3);
+      border-radius: 100px;
+      cursor: pointer;
+      background: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255,254,250,0.6);
+      background: rgba(255,254,250,0.06);
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .hero-scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,254,250,0.4);
+    }
+    .scroll-line {
+      width: 1px; height: 32px;
+      background: linear-gradient(to bottom, rgba(255,254,250,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ====== TRUST STRIP ====== */
+    .trust-strip {
+      position: relative;
+      margin-top: -3rem;
+      z-index: 10;
+      padding: 0 2rem;
+    }
+    .trust-strip-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      overflow: hidden;
+    }
+    .trust-item {
+      flex: 1;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .trust-item:not(:last-child)::after {
+      content: '';
+      position: absolute; right: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--color-bg-warm);
+    }
+    .trust-number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--color-primary);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .trust-number .accent { color: var(--color-accent); }
+    .trust-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-text-light);
+      letter-spacing: 0.02em;
+    }
+
+    /* ====== SECTION UTILITIES ====== */
+    .section { padding: 7rem 2rem; }
+    .section-contained { max-width: var(--max-width); margin: 0 auto; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+    .section-label-line {
+      width: 20px; height: 1.5px;
+      background: var(--color-primary);
+    }
+
+    /* ====== LEISTUNGEN (SERVICES) ====== */
+    .services { background: var(--color-bg); }
+    .services-header {
+      max-width: 560px;
+      margin-bottom: 4rem;
+    }
+    .services-header h2 { margin-bottom: 1rem; }
+    .services-header p { font-size: 1.05rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 1.8rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--color-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .service-card-icon {
+      width: 48px; height: 48px;
+      background: var(--color-primary-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.3rem;
+      font-size: 1.4rem;
+    }
+    .service-card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--color-text-light);
+    }
+    /* Featured card */
+    .service-card.featured {
+      grid-column: span 2;
+      grid-row: span 2;
+      background: var(--color-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card.featured::before { display: none; }
+    .service-card.featured .service-card-icon {
+      background: rgba(255,255,255,0.15);
+    }
+    .service-card.featured h3 { color: var(--color-white); font-size: 1.6rem; }
+    .service-card.featured p { color: rgba(255,254,250,0.8); font-size: 0.95rem; }
+    .service-card.featured .featured-bg {
+      position: absolute; top: 0; right: 0;
+      width: 55%; height: 100%;
+      background: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=75') center/cover no-repeat;
+      opacity: 0.2;
+      mask-image: linear-gradient(to left, rgba(0,0,0,0.6) 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.6) 0%, transparent 100%);
+    }
+    .service-card.featured .featured-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background: rgba(194,144,69,0.15);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    /* ====== ÜBER UNS (ABOUT) ====== */
+    .about {
+      background: var(--color-bg-warm);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+    .about-image-accent {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      width: 60%; height: 60%;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-lg);
+      z-index: 1;
+    }
+    .about-content h2 { margin-bottom: 1.5rem; }
+    .about-content h2 em { font-style: italic; color: var(--color-primary); }
+    .about-text {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      color: var(--color-text);
+    }
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .about-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+    .about-highlight-icon {
+      width: 28px; height: 28px;
+      background: var(--color-accent-light);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      margin-top: 0.1rem;
+    }
+    .about-highlight-text {
+      font-size: 0.9rem;
+      color: var(--color-text);
+    }
+    .about-highlight-text strong {
+      color: var(--color-dark);
+      font-weight: 600;
+    }
+
+    /* ====== PRAXIS (GALLERY) ====== */
+    .gallery { background: var(--color-bg); }
+    .gallery-header {
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+    .gallery-header h2 { margin-bottom: 1rem; }
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item:nth-child(1) { grid-column: 1 / 6; }
+    .gallery-item:nth-child(2) { grid-column: 6 / 9; }
+    .gallery-item:nth-child(3) { grid-column: 9 / 13; }
+    .gallery-item:nth-child(4) { grid-column: 1 / 5; }
+    .gallery-item:nth-child(5) { grid-column: 5 / 13; }
+
+    /* ====== BEWERTUNGEN (TESTIMONIALS) ====== */
+    .testimonials {
+      background: var(--color-primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 128px 128px;
+    }
+    .testimonials .section-label { color: var(--color-accent); }
+    .testimonials .section-label-line { background: var(--color-accent); }
+    .testimonials h2 { color: var(--color-white); margin-bottom: 3rem; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: rgba(255,254,250,0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,254,250,0.1);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+    }
+    .testimonial-stars {
+      color: var(--color-accent);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: rgba(255,254,250,0.85);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testimonial-author {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-white);
+    }
+    .testimonial-source {
+      font-size: 0.72rem;
+      color: rgba(255,254,250,0.5);
+      margin-top: 0.2rem;
+    }
+    .testimonial-quote {
+      position: absolute;
+      top: 1.2rem; right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(255,254,250,0.06);
+      line-height: 1;
+    }
+
+    /* ====== KONTAKT (CONTACT) ====== */
+    .contact { background: var(--color-bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 1.5rem; }
+    .contact-info h2 em { font-style: italic; color: var(--color-primary); }
+    .contact-info > p {
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      background: var(--color-primary-light);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .contact-detail-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-light);
+      margin-bottom: 0.15rem;
+    }
+    .contact-detail-value {
+      font-size: 0.95rem;
+      color: var(--color-dark);
+    }
+    .contact-detail-value a {
+      color: var(--color-primary);
+      transition: color 0.2s;
+    }
+    .contact-detail-value a:hover { color: var(--color-primary-dark); }
+
+    .contact-hours {
+      margin-top: 2rem;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-hours h4 {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--color-bg-warm);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--color-text); font-weight: 500; }
+    .hours-time { color: var(--color-text-light); }
+
+    .contact-map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      min-height: 460px;
+    }
+    .contact-map iframe {
+      width: 100%; height: 100%;
+      border: none;
+      filter: saturate(0.85) contrast(1.05);
+    }
+
+    /* ====== CTA BANNER ====== */
+    .cta-banner {
+      background: var(--color-bg-warm);
+      padding: 5rem 2rem;
+    }
+    .cta-banner-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cta-banner h2 { margin-bottom: 1rem; }
+    .cta-banner p {
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+    .cta-banner .btn-primary {
+      background: var(--color-primary);
+    }
+    .cta-banner .btn-primary:hover {
+      box-shadow: 0 6px 20px rgba(27,127,166,0.35);
+    }
+
+    /* ====== FOOTER ====== */
+    .footer {
+      background: var(--color-dark);
+      padding: 4rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,254,250,0.08);
+    }
+    .footer-brand .nav-logo {
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: rgba(255,254,250,0.5);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,254,250,0.4);
+      margin-bottom: 1.2rem;
+      font-family: var(--font-body);
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.88rem;
+      color: rgba(255,254,250,0.65);
+      padding: 0.3rem 0;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--color-accent); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,254,250,0.3);
+    }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,254,250,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: rgba(255,254,250,0.5);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-social a:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* ====== SCROLL ANIMATIONS ====== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .service-card.featured {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(26, 42, 50, 0.97);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+      }
+      .nav-links.active { display: flex; }
+      .nav-links a { font-size: 1.2rem; color: var(--color-white) !important; }
+      .nav-toggle { display: flex; z-index: 1001; }
+
+      .hero { padding: 0 1.5rem 4rem; min-height: 90vh; }
+      .hero h1 { font-size: 2rem; }
+
+      .trust-strip-inner {
+        flex-direction: column;
+      }
+      .trust-item:not(:last-child)::after {
+        right: 20%; left: 20%;
+        bottom: 0; top: auto;
+        width: auto; height: 1px;
+      }
+
+      .section { padding: 4rem 1.5rem; }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-card.featured {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .about-image-wrap { max-width: 400px; }
+
+      .gallery-mosaic {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 200px);
+      }
+      .gallery-item:nth-child(1) { grid-column: 1 / 3; }
+      .gallery-item:nth-child(2) { grid-column: 1 / 2; }
+      .gallery-item:nth-child(3) { grid-column: 2 / 3; }
+      .gallery-item:nth-child(4) { grid-column: 1 / 2; }
+      .gallery-item:nth-child(5) { grid-column: 2 / 3; }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-map { min-height: 300px; }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.7rem; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .trust-item { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-icon">H</span>
+        Dr. Heberle
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#praxis">Praxis</a>
+        <a href="#stimmen">Stimmen</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="tel:+498922438" class="nav-cta-btn">Termin vereinbaren</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <div class="hero-label reveal">
+        <span class="hero-label-line"></span>
+        Zahnärztin am Viktualienmarkt
+      </div>
+      <h1 class="reveal reveal-delay-1">Sanfte Zahnmedizin <em>im Herzen</em> von München</h1>
+      <p class="hero-text reveal reveal-delay-2">Moderne Technik, ganzheitlicher Ansatz — und ein Team, das sich Zeit für Sie nimmt. Direkt am Viktualienmarkt gelegen, seit vielen Jahren Ihre Zahnärztin im Münchner Zentrum.</p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="tel:+498922438" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          089 / 22 43 88
+        </a>
+        <a href="https://www.doctolib.de/zahnarztpraxis/muenchen/zahnaerztin-am-viktualienmarkt-dr-birgit-heberle" target="_blank" rel="noopener" class="btn-secondary">
+          Online buchen
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ====== TRUST STRIP ====== -->
+  <div class="trust-strip">
+    <div class="trust-strip-inner reveal">
+      <div class="trust-item">
+        <div class="trust-number">20<span class="accent">+</span></div>
+        <div class="trust-label">Jahre Erfahrung</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">1,5<span class="accent">h</span></div>
+        <div class="trust-label">CEREC Zahnersatz</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">2</div>
+        <div class="trust-label">Sprachen (DE / EN)</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-number">GKV<span class="accent">&</span>Privat</div>
+        <div class="trust-label">Alle Kassen willkommen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== LEISTUNGEN (SERVICES) ====== -->
+  <section class="section services" id="leistungen">
+    <div class="section-contained">
+      <div class="services-header">
+        <div class="section-label reveal">
+          <span class="section-label-line"></span>
+          Unsere Leistungen
+        </div>
+        <h2 class="reveal reveal-delay-1">Was wir für Ihr Lächeln tun</h2>
+        <p class="reveal reveal-delay-2">Von der Prophylaxe bis zum Zahnersatz — alles unter einem Dach, mit modernster Technik und einem persönlichen Ansatz.</p>
+      </div>
+      <div class="services-grid">
+        <!-- Featured CEREC card -->
+        <div class="service-card featured reveal">
+          <div class="featured-bg"></div>
+          <div style="position:relative;z-index:2;">
+            <span class="featured-tag">Highlight</span>
+            <div class="service-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>CEREC — Zahnersatz in einer Sitzung</h3>
+            <p>Dank computergestützter Fertigung direkt in unserer Praxis erhalten Sie hochwertigen Vollkeramik-Zahnersatz in nur 1,5 Stunden. Kein Provisorium, kein zweiter Termin — Inlays, Kronen und Veneers an einem Tag.</p>
+          </div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Prophylaxe & PZR</h3>
+          <p>Professionelle Zahnreinigung für langfristig gesunde Zähne und ein strahlendes Lächeln — schonend und gründlich.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Ästhetische Zahnmedizin</h3>
+          <p>Bleaching, Veneers und unsichtbare Korrekturen — für ein natürlich schönes Lächeln, das zu Ihnen passt.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <h3>Implantologie</h3>
+          <p>Langjährige Erfahrung in der Implantologie — für festen, dauerhaften Zahnersatz, der sich anfühlt wie Ihre eigenen Zähne.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Ganzheitliche Zahnmedizin</h3>
+          <p>Wir betrachten Ihre Zahngesundheit im Zusammenhang mit dem ganzen Körper. Minimalinvasiv, schonend und nachhaltig.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ÜBER UNS (ABOUT) ====== -->
+  <section class="section about" id="ueber-uns">
+    <div class="section-contained">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&q=80" alt="Zahnbehandlung in unserer Praxis" class="about-image">
+          <div class="about-image-accent"></div>
+        </div>
+        <div class="about-content">
+          <div class="section-label reveal">
+            <span class="section-label-line"></span>
+            Über uns
+          </div>
+          <h2 class="reveal reveal-delay-1">Zahnmedizin mit Herz — <em>direkt am Viktualienmarkt</em></h2>
+          <p class="about-text reveal reveal-delay-2">Dr. Birgit Heberle und ihr Team stehen für eine Zahnmedizin, die den Menschen in den Mittelpunkt stellt. In unserer Praxis in der Westenriederstraße — nur wenige Schritte vom Viktualienmarkt entfernt — verbinden wir modernste Technik mit einem ganzheitlichen, einfühlsamen Behandlungsansatz.</p>
+          <p class="about-text reveal reveal-delay-3">Ob Kinder, Angstpatienten oder Schmerzpatienten: Bei uns finden Sie eine Atmosphäre, in der Sie sich aufgehoben fühlen. Wir nehmen uns Zeit, erklären jeden Schritt und finden gemeinsam die beste Lösung für Ihre Zahngesundheit.</p>
+          <div class="about-highlights reveal reveal-delay-4">
+            <div class="about-highlight">
+              <div class="about-highlight-icon">✦</div>
+              <div class="about-highlight-text"><strong>Minimalinvasive Techniken</strong> — so schonend wie möglich, so viel wie nötig.</div>
+            </div>
+            <div class="about-highlight">
+              <div class="about-highlight-icon">✦</div>
+              <div class="about-highlight-text"><strong>Digitale Diagnostik</strong> — digitales Röntgen und Abdrücke für mehr Komfort.</div>
+            </div>
+            <div class="about-highlight">
+              <div class="about-highlight-icon">✦</div>
+              <div class="about-highlight-text"><strong>Zentrale Lage</strong> — bestens erreichbar mit U3, U6 und S-Bahn Marienplatz.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PRAXIS (GALLERY) ====== -->
+  <section class="section gallery" id="praxis">
+    <div class="section-contained">
+      <div class="gallery-header">
+        <div class="section-label reveal">
+          <span class="section-label-line"></span>
+          Einblicke
+        </div>
+        <h2 class="reveal reveal-delay-1">Unsere Praxis</h2>
+        <p class="reveal reveal-delay-2">Modern ausgestattet, ruhig gelegen im 1. OG — ein Ort, an dem Sie sich wohlfühlen sollen.</p>
+      </div>
+      <div class="gallery-mosaic">
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1629909615957-be38d6d09f44?w=700&q=75" alt="Moderner Behandlungsraum" loading="lazy">
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=500&q=75" alt="Zahnärztliche Instrumente" loading="lazy">
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=500&q=75" alt="Wartezimmer" loading="lazy">
+        </div>
+        <div class="gallery-item reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500&q=75" alt="Praxisdetail" loading="lazy">
+        </div>
+        <div class="gallery-item reveal reveal-delay-4">
+          <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=900&q=75" alt="Moderne Zahnmedizin" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== BEWERTUNGEN (TESTIMONIALS) ====== -->
+  <section class="section testimonials" id="stimmen">
+    <div class="section-contained">
+      <div class="section-label reveal">
+        <span class="section-label-line"></span>
+        Patientenstimmen
+      </div>
+      <h2 class="reveal reveal-delay-1">Was unsere Patienten sagen</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Sehr kompetent, erklärt alles verständlich und ist immer freundlich — genau wie das ganze Team. Fühle mich hier bestens aufgehoben.</p>
+          <div class="testimonial-author">Patientin aus München</div>
+          <div class="testimonial-source">Bewertungsportal</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Professionelle Behandlung auf höchstem Niveau. Besonders beeindruckt hat mich die CEREC-Technologie — Krone in einer Sitzung fertig. Unglaublich!</p>
+          <div class="testimonial-author">Privatpatient</div>
+          <div class="testimonial-source">Bewertungsportal</div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Als Angstpatient war ich lange auf der Suche. Frau Dr. Heberle nimmt sich wirklich Zeit und geht einfühlsam auf meine Sorgen ein. Endlich eine Zahnärztin, der ich vertraue.</p>
+          <div class="testimonial-author">Patient seit 2019</div>
+          <div class="testimonial-source">Bewertungsportal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== KONTAKT (CONTACT) ====== -->
+  <section class="section contact" id="kontakt">
+    <div class="section-contained">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="section-label reveal">
+            <span class="section-label-line"></span>
+            Kontakt
+          </div>
+          <h2 class="reveal reveal-delay-1">Wir freuen uns <em>auf Sie</em></h2>
+          <p class="reveal reveal-delay-2">Vereinbaren Sie Ihren Termin telefonisch oder buchen Sie ganz bequem online über Doctolib.</p>
+
+          <div class="contact-detail reveal reveal-delay-2">
+            <div class="contact-detail-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Adresse</div>
+              <div class="contact-detail-value">Westenriederstraße 31<br>80331 München (Altstadt)</div>
+            </div>
+          </div>
+
+          <div class="contact-detail reveal reveal-delay-3">
+            <div class="contact-detail-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Telefon</div>
+              <div class="contact-detail-value"><a href="tel:+498922438">089 / 22 43 88</a></div>
+            </div>
+          </div>
+
+          <div class="contact-detail reveal reveal-delay-3">
+            <div class="contact-detail-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">E-Mail</div>
+              <div class="contact-detail-value"><a href="mailto:info@zahnarztpraxis-heberle.de">info@zahnarztpraxis-heberle.de</a></div>
+            </div>
+          </div>
+
+          <div class="contact-hours reveal reveal-delay-4">
+            <h4>Sprechzeiten</h4>
+            <div class="hours-row">
+              <span class="hours-day">Montag — Dienstag</span>
+              <span class="hours-time">12:00 — 19:00 Uhr</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Mittwoch — Donnerstag</span>
+              <span class="hours-time">08:00 — 14:00 Uhr</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Freitag</span>
+              <span class="hours-time">08:00 — 12:00 Uhr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map reveal reveal-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2662.6!2d11.5773!3d48.1339!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479e758b5e05a1f7%3A0x2b6c6e3e3e5e5e5e!2sWestenriederstra%C3%9Fe%2031%2C%2080331%20M%C3%BCnchen!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Standort der Zahnarztpraxis Dr. Heberle"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA BANNER ====== -->
+  <section class="cta-banner">
+    <div class="cta-banner-inner">
+      <h2 class="reveal">Zeit für Ihre Zahngesundheit</h2>
+      <p class="reveal reveal-delay-1">Rufen Sie uns an oder buchen Sie Ihren Wunschtermin direkt online — wir freuen uns, Sie in unserer Praxis begrüßen zu dürfen.</p>
+      <div class="reveal reveal-delay-2" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="tel:+498922438" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          089 / 22 43 88
+        </a>
+        <a href="https://www.doctolib.de/zahnarztpraxis/muenchen/zahnaerztin-am-viktualienmarkt-dr-birgit-heberle" target="_blank" rel="noopener" class="btn-primary" style="background:var(--color-accent);">
+          Online buchen
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="nav-logo-icon">H</span>
+            Dr. Heberle
+          </a>
+          <p>Ihre Zahnärztin am Viktualienmarkt — für ganzheitliche und sanfte Zahnmedizin im Herzen von München.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Praxis</h4>
+          <a href="#leistungen">Leistungen</a>
+          <a href="#ueber-uns">Über uns</a>
+          <a href="#praxis">Praxis</a>
+          <a href="#stimmen">Bewertungen</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+        <div class="footer-col">
+          <h4>Leistungen</h4>
+          <a href="#leistungen">CEREC Zahnersatz</a>
+          <a href="#leistungen">Implantologie</a>
+          <a href="#leistungen">Ästhetische Zahnmedizin</a>
+          <a href="#leistungen">Prophylaxe & PZR</a>
+          <a href="#leistungen">Ganzheitliche Zahnmedizin</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Zahnarztpraxis Dr. Birgit Heberle — Alle Rechte vorbehalten. | <a href="https://zahnarztpraxis-heberle.de/impressum" style="color:rgba(255,254,250,0.5);">Impressum</a></div>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/ZahnaerztinamViktualienmarkt/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.doctolib.de/zahnarztpraxis/muenchen/zahnaerztin-am-viktualienmarkt-dr-birgit-heberle" target="_blank" rel="noopener" aria-label="Doctolib">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script>
+    // --- Nav scroll behavior ---
+    const nav = document.getElementById('nav');
+    let lastScroll = 0;
+    function handleNavScroll() {
+      const scrollY = window.scrollY;
+      if (scrollY > 80) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      lastScroll = scrollY;
+    }
+    window.addEventListener('scroll', handleNavScroll, { passive: true });
+
+    // --- Mobile nav toggle ---
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // --- Subtle parallax on hero bg ---
+    const heroBg = document.getElementById('heroBg');
+    function handleParallax() {
+      const scrollY = window.scrollY;
+      if (scrollY < window.innerHeight) {
+        heroBg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
+      }
+    }
+    window.addEventListener('scroll', handleParallax, { passive: true });
+
+    // --- Intersection Observer for scroll animations ---
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // --- Smooth scroll for anchor links ---
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
